@@ -1,8 +1,8 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const line = "Emergency slice, 1:47 a.m.: my cheese pull's shrunk to a stub, crust curling stiff — saved for disaster, and disaster is being eaten.";
+const line =
+  "I'm the last slice, 11:47, six microwave beeps, none for me, my cheese set like wax, marked emergency — someone eating me is the emergency.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, "entry.txt"), line + "\n", "utf8");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, line + "\n", "utf8");
