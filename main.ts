@@ -1,8 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line =
-  "I'm the last slice, 11:47, six microwave beeps, none for me, my cheese set like wax, marked emergency — someone eating me is the emergency.";
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, line + "\n", "utf8");
+const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "entry.txt"), "Saved for whoever wakes first; at 5:58 a.m. it was Biscuit the dog, who circled me 3 times, sniffed my grease-cup pepperoni, chose kibble.\n");
